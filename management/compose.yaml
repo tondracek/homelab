@@ -14,11 +14,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - data:/app/data
-      - type: bind
-        source: "${STACKS_DIR:?}"
-        target: "${STACKS_DIR:?}"
-        bind:
-          create_host_path: false
+      - "${STACKS_DIR:?}:${STACKS_DIR:?}"
 
 volumes:
   data:
