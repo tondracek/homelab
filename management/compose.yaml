@@ -1,0 +1,20 @@
+name: dockge
+
+services:
+  dockge:
+    image: louislam/dockge:1.5.0
+    restart: unless-stopped
+    logging:
+      driver: local
+    ports:
+      - "${DOCKGE_BIND_IP:?}:5001:5001"
+    environment:
+      TZ: Europe/Prague
+      DOCKGE_STACKS_DIR: "${STACKS_DIR:?}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/app/data
+      - "${STACKS_DIR:?}:${STACKS_DIR:?}"
+
+volumes:
+  data:
